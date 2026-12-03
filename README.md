@@ -20,3 +20,19 @@ Static site (`index.html`) plus one serverless function (`api/notify.js`) that s
 - Opening `index.html` as a local file won't send notifications; the function needs a deployed site.
 - The Telegram ID is visible inside the link, and anyone could call `/api/notify` directly. Fine for step 1; Supabase (saved responses, rate limits, a sender dashboard) is the next upgrade.
 - If Vessel can't run server functions, host on Vercel, or keep the front end on Vessel and point the `fetch("/api/notify")` call at your Vercel URL.
+
+## Supabase (short links)
+
+Links look like `/r/k3x9abc`. Each Riz link is stored in a Supabase table, and the Telegram ID stays on the server.
+
+1. In Supabase, open SQL Editor and run:
+   ```sql
+   create table links (
+     id text primary key,
+     config jsonb not null,
+     created_at timestamptz default now()
+   );
+   alter table links enable row level security;
+   ```
+2. In Vercel, add env vars `SUPABASE_URL` (the project URL) and `SUPABASE_SERVICE_KEY` (the secret / service_role key), then redeploy.
+3. `vercel.json` rewrites `/r/:id` to the site; `api/create.js`, `api/get.js` and `api/notify.js` do the rest. `api/_db.js` is a shared helper.

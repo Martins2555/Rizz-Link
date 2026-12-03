@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Riz link</title>
-<link rel="icon" href="logo.png" type="image/png">
-<link rel="apple-touch-icon" href="logo.png">
+<link rel="icon" href="/logo.png" type="image/png">
+<link rel="apple-touch-icon" href="/logo.png">
 <meta name="theme-color" content="#e0245e">
 <meta property="og:title" content="A message for you 💌">
 <meta property="og:description" content="Open to see it.">
@@ -70,13 +70,13 @@ const DEFAULT_STEPS=[
  {q:"Perfect 😊\nWhen are you free?",o:["Tonight","Tomorrow","This weekend"],d:false},
  {q:"It’s a plan! {sender} will message you soon.",o:[],d:false}
 ];
-function enc(o){const b=new TextEncoder().encode(JSON.stringify(o));let s="";b.forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
-function dec(s){s=s.replace(/-/g,"+").replace(/_/g,"/");return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0))))}
 
 const app=$("#app");
-let cfg=null;const m=location.hash.match(/r=([^&]+)/);
-if(m){try{cfg=dec(m[1])}catch(e){}}
-cfg?receiver(cfg):creator();
+const m=location.pathname.match(/^\/r\/([A-Za-z0-9]{4,20})\/?$/);
+if(m){
+  app.innerHTML='<p style="padding:24px">Loading…</p>';
+  fetch("/api/get?id="+m[1]).then(r=>r.ok?r.json():Promise.reject()).then(c=>receiver(c,m[1])).catch(()=>{app.innerHTML='<div class="wrap"><h1>Link not found</h1><p class="sub">This Riz link doesn’t exist or has expired.</p></div>'});
+}else creator();
 
 /* ---------- Sender: build a Riz link ---------- */
 function creator(){
@@ -123,7 +123,7 @@ function creator(){
   }
   render();
   $("#add").onclick=()=>{const n={q:"",o:["Okay"],d:false};const l=steps[steps.length-1];(l&&!l.o.length)?steps.splice(steps.length-1,0,n):steps.push(n);render()};
-  $("#go").onclick=()=>{
+  $("#go").onclick=async()=>{
     const n=$("#rn").value.trim(),f=$("#sn").value.trim(),t=$("#tg").value.trim(),err=$("#err");
     if(!n)return err.textContent="Add their name.";
     if(!f)return err.textContent="Add your name.";
@@ -131,7 +131,14 @@ function creator(){
     const s=steps.filter(x=>x.q.trim()).map(x=>({q:x.q.trim(),o:(x.d&&!x.o.length)?["Yes 💖"]:x.o,d:x.d}));
     if(!s.length)return err.textContent="Add at least one message.";
     err.textContent="";
-    const link=location.href.split("#")[0]+"#r="+enc({n,f,t,c:color,s});
+    const go=$("#go");go.disabled=true;go.textContent="Creating…";
+    let link;
+    try{
+      const r=await fetch("/api/create",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({n,f,t,c:color,s})});
+      const j=await r.json();if(!r.ok||!j.id)throw 0;
+      link=location.origin+"/r/"+j.id;
+    }catch(e){err.textContent="Couldn’t create the link. Try again.";return}
+    finally{go.disabled=false;go.textContent="Create Riz link"}
     $("#lk").value=link;$("#out").hidden=false;
     $("#cp").onclick=async()=>{try{await navigator.clipboard.writeText(link)}catch(e){$("#lk").select();document.execCommand("copy")}$("#cp").textContent="Copied"};
     $("#sh").hidden=!navigator.share;$("#sh").onclick=()=>navigator.share({title:"For you",url:link}).catch(()=>{});
@@ -141,7 +148,7 @@ function creator(){
 }
 
 /* ---------- Receiver: the chat ---------- */
-function receiver(cfg){
+function receiver(cfg,id){
   document.documentElement.style.setProperty("--accent",cfg.c);
   document.title="A message from "+cfg.f;
   app.className="chatpage";
@@ -152,7 +159,7 @@ function receiver(cfg){
   const chat=$("#chat"),ch=$("#choices"),sleep=ms=>new Promise(r=>setTimeout(r,ms));
   const bubble=(t,cls)=>{const b=document.createElement("div");b.className="b "+cls;b.textContent=t;chat.append(b);chat.scrollTop=chat.scrollHeight;return b};
   async function say(t,cls,k){const b=bubble("","them"+(cls?" "+cls:""));b.innerHTML='<span class="dots"><span></span><span></span><span></span></span>';await sleep((k?450:700)+Math.min(t.length*12,800));b.textContent=t;chat.scrollTop=chat.scrollHeight}
-  const note=text=>{try{fetch("/api/notify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat:cfg.t,text}),keepalive:true}).catch(()=>{})}catch(e){}};
+  const note=text=>{try{fetch("/api/notify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id,text}),keepalive:true}).catch(()=>{})}catch(e){}};
 
     let tries=0;
   function dodge(box,yes,signal){
