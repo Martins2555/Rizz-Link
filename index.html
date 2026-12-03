@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Riz link</title>
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="apple-touch-icon" href="logo.png">
+<meta name="theme-color" content="#e0245e">
+<meta property="og:title" content="A message for you 💌">
+<meta property="og:description" content="Open to see it.">
+<meta property="og:image" content="https://rizz-link.vercel.app/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;600;800&display=swap" rel="stylesheet">
@@ -44,6 +50,7 @@ header{padding:12px 16px;border-bottom:1.5px solid var(--line);display:flex;gap:
 #choices{padding:12px 14px calc(14px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;border-top:1.5px solid var(--line);background:#fff;min-height:74px}
 .opt{background:#fff;color:var(--accent);border:2px solid var(--accent);border-radius:999px;padding:10px 18px;font-weight:600;cursor:pointer;white-space:nowrap}
 .dodge{transition:left .22s ease,top .22s ease;z-index:10}
+.b.q{font-weight:800;font-size:1.2rem;padding:14px 16px}
 .dots{display:inline-flex;gap:4px;padding:3px 0}
 .dots span{width:7px;height:7px;border-radius:50%;background:var(--accent);opacity:.35;animation:p 1s infinite}
 .dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
@@ -58,11 +65,10 @@ const BOT_USERNAME="Rizz_link_bot"; // your Telegram bot's username, without the
 const $=s=>document.querySelector(s);
 const SWATCHES=["#e0245e","#7c3aed","#0f8f6b","#e8590c","#2563eb","#1f1f2e"];
 const DEFAULT_STEPS=[
- {q:"Hi {name} 👋 I have a very important question for you.",o:["Okay, go on"],d:false},
- {q:"Will you be my girlfriend? 🥺",o:["Yes 💖"],d:true},
- {q:"Yay!! 🎉 So when can we talk properly?",o:["Tonight","Tomorrow","This weekend"],d:false},
- {q:"And what kind of date sounds good?",o:["Dinner","Coffee","A movie","Surprise me"],d:false},
- {q:"Perfect. It’s a plan 😊 {sender} will message you soon.",o:[],d:false}
+ {q:"Hi {name} 👋\nI have something important to ask you.\nPlease answer honestly.\nWill you be my girlfriend?",o:["Yes 💖"],d:true},
+ {q:"Wait. Did you really just say yes? 😳\nGive me a second, I’m smiling at my phone like a fool.\nYou went for the No button {times} before that. I respect the effort.\nSo how do we start?",o:["Let’s talk first","Take me on a date"],d:false},
+ {q:"Perfect 😊\nWhen are you free?",o:["Tonight","Tomorrow","This weekend"],d:false},
+ {q:"It’s a plan! {sender} will message you soon.",o:[],d:false}
 ];
 function enc(o){const b=new TextEncoder().encode(JSON.stringify(o));let s="";b.forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
 function dec(s){s=s.replace(/-/g,"+").replace(/_/g,"/");return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0))))}
@@ -83,7 +89,7 @@ function creator(){
   <label for="sn">Your name</label><input id="sn" type="text" autocomplete="off">
   <h2>Theme color</h2><div class="sw" id="sw"></div>
   <h2>The conversation</h2>
-  <p class="hint">Use {name} for their name and {sender} for yours. A message with no answer buttons ends the chat.</p>
+  <p class="hint">Each line is sent as its own chat bubble, and the last line is the question. Use {name} for their name, {sender} for yours, and {times} for how many times they tried to click No (like “3 times”). A line with {times} is skipped if they never tried. A message with no answer buttons ends the chat.</p>
   <div id="steps" style="margin-top:12px"></div>
   <button class="btn ghost small" id="add" type="button">Add a question</button>
   <h2>Get their answers on Telegram</h2>
@@ -141,16 +147,16 @@ function receiver(cfg){
   app.className="chatpage";
   app.innerHTML=`<header><div class="av"></div><strong id="hn"></strong></header><div id="chat" aria-live="polite"></div><div id="choices"></div>`;
   $(".av").textContent=[...cfg.f][0].toUpperCase();$("#hn").textContent=cfg.f;
-  const fill=t=>t.replaceAll("{name}",cfg.n).replaceAll("{sender}",cfg.f);
+  const fill=t=>t.replaceAll("{name}",cfg.n).replaceAll("{sender}",cfg.f).replaceAll("{times}",tries===1?"1 time":tries+" times").replaceAll("{tries}",tries);
+  const lines=st=>st.q.split("\n").map(x=>x.trim()).filter(x=>x&&(tries>0||!/\{(times|tries)\}/.test(x))).map(fill);
   const chat=$("#chat"),ch=$("#choices"),sleep=ms=>new Promise(r=>setTimeout(r,ms));
   const bubble=(t,cls)=>{const b=document.createElement("div");b.className="b "+cls;b.textContent=t;chat.append(b);chat.scrollTop=chat.scrollHeight;return b};
-  async function say(t){const b=bubble("","them");b.innerHTML='<span class="dots"><span></span><span></span><span></span></span>';await sleep(600+Math.min(t.length*14,900));b.textContent=t;chat.scrollTop=chat.scrollHeight}
+  async function say(t,cls,k){const b=bubble("","them"+(cls?" "+cls:""));b.innerHTML='<span class="dots"><span></span><span></span><span></span></span>';await sleep((k?450:700)+Math.min(t.length*12,800));b.textContent=t;chat.scrollTop=chat.scrollHeight}
   const note=text=>{try{fetch("/api/notify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat:cfg.t,text}),keepalive:true}).catch(()=>{})}catch(e){}};
 
-  const TEASE=["No","Nope 😏","Too slow!","Almost 😂","Try Yes 💖","Really?"];
-  let tries=0;
+    let tries=0;
   function dodge(box,yes,signal){
-    const b=document.createElement("button");b.className="opt dodge";b.textContent=TEASE[0];box.append(b);
+    const b=document.createElement("button");b.className="opt dodge";b.textContent="No";box.append(b);
     let moved=false;
     function jump(){
       const r=b.getBoundingClientRect();
@@ -160,7 +166,7 @@ function receiver(cfg){
       while(k<20&&(Math.hypot(x-r.left,y-r.top)<150||R.some(q=>x<q.right+12&&x+w>q.left-12&&y<q.bottom+12&&y+h>q.top-12)));
       b.style.left=x+"px";b.style.top=y+"px";
     }
-    const attempt=()=>{tries++;b.textContent=TEASE[tries%TEASE.length];jump()};
+    const attempt=()=>{tries++;jump()};
     b.addEventListener("pointerdown",attempt);
     b.addEventListener("click",e=>{if(e.detail===0)attempt()});
     b.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")jump()});
@@ -179,10 +185,11 @@ function receiver(cfg){
   (async()=>{
     note(`👀 ${cfg.n} opened your Riz link.`);
     for(const st of cfg.s){
-      const q=fill(st.q);await say(q);
+      const L=lines(st);
+      for(let k=0;k<L.length;k++)await say(L[k],k===L.length-1&&st.o.length?"q":"",k);
       if(!st.o.length)break;
       const a=await choose(st);bubble(a,"me");
-      note(`💬 ${cfg.n} answered:\n${q}\n→ ${a}`);
+      note(`💬 ${cfg.n} answered:\n${L[L.length-1]}\n→ ${a}`+(st.d?`\n😂 ${tries} No attempt${tries===1?"":"s"} before this`:""));
       await sleep(400);
     }
     note(`✅ ${cfg.n} finished your Riz link.`+(tries?`\n😂 They tried to click No ${tries} time${tries>1?"s":""}.`:""));
