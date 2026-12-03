@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>Riz link</title>
 <link rel="icon" href="/logo.png" type="image/png">
 <link rel="apple-touch-icon" href="/logo.png">
@@ -14,45 +15,52 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--accent:#e0245e;--ink:#1d1520;--bg:color-mix(in srgb,var(--accent) 7%,#fff);--line:color-mix(in srgb,var(--accent) 20%,#fff);font-family:'Bricolage Grotesque',system-ui,sans-serif}
+:root{--accent:#e0245e;--ai:var(--accent);--ink:#1d1520;--card:#fff;--bg:color-mix(in srgb,var(--accent) 7%,#fff);--line:color-mix(in srgb,var(--accent) 20%,#fff);color-scheme:light;font-family:'Bricolage Grotesque',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ink:#f4eef7;--card:#211a2b;--bg:color-mix(in srgb,var(--accent) 9%,#14101a);--line:color-mix(in srgb,var(--accent) 30%,#2b2335);--ai:color-mix(in srgb,var(--accent) 62%,#fff);color-scheme:dark}}
+:root[data-theme=dark]{--ink:#f4eef7;--card:#211a2b;--bg:color-mix(in srgb,var(--accent) 9%,#14101a);--line:color-mix(in srgb,var(--accent) 30%,#2b2335);--ai:color-mix(in srgb,var(--accent) 62%,#fff);color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);line-height:1.45}
 button,input,textarea{font:inherit;color:inherit}
-:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:2px}
+a{color:var(--ai)}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:2px}
 .wrap{max-width:560px;margin:0 auto;padding:28px 18px 80px}
 h1{font-size:2.3rem;line-height:1.05;margin:0 0 8px;font-weight:800;letter-spacing:-.02em}
 h2{font-size:1.1rem;margin:30px 0 6px;font-weight:600}
 .sub{margin:0;opacity:.72}
 label{display:block;font-size:.9rem;margin:12px 0 4px;opacity:.85}
-input[type=text],textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+input[type=text],textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card)}
 textarea{resize:vertical;min-height:64px}
-.sw{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
-.sw button{width:38px;height:38px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line);cursor:pointer}
+.sw,.seg{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.sw button{width:38px;height:38px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1.5px var(--line);cursor:pointer}
 .sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
-.step{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:4px 14px 12px;margin:0 0 12px}
+.seg button{padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.step,.ev,.out{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:4px 14px 12px;margin:0 0 12px}
+.ev{padding:10px 14px}.ev small{opacity:.65}
+.out{padding:16px;border-color:var(--accent);margin-top:22px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;font-size:.9rem}
 .row label{margin:0;display:flex;gap:8px;align-items:center}
-.btn{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:12px 24px;font-weight:600;cursor:pointer}
-.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn{display:inline-block;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:12px 24px;font-weight:600;cursor:pointer;text-decoration:none}
+.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
 .small{padding:7px 14px;font-size:.85rem}
 .hint{font-size:.88rem;opacity:.72;margin:4px 0 0}
-.err{color:#b00020;opacity:1;min-height:1.3em;margin:12px 0 8px}
-.out{margin-top:22px;padding:16px;background:#fff;border:1.5px solid var(--accent);border-radius:14px}
-.out .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.err{color:#e5484d;opacity:1;min-height:1.3em;margin:12px 0 8px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+summary{cursor:pointer;margin-top:12px}
 
 .chatpage{display:flex;flex-direction:column;height:100dvh}
-header{padding:12px 16px;border-bottom:1.5px solid var(--line);display:flex;gap:10px;align-items:center;background:#fff}
+header{padding:12px 16px;border-bottom:1.5px solid var(--line);display:flex;gap:10px;align-items:center;background:var(--card)}
 .av{width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800}
 #chat{flex:1;overflow:auto;padding:18px 14px;display:flex;flex-direction:column;gap:8px}
 .b{max-width:82%;padding:10px 14px;border-radius:18px;overflow-wrap:anywhere}
-.them{align-self:flex-start;background:#fff;border:1.5px solid var(--line);border-bottom-left-radius:4px}
+.them{align-self:flex-start;background:var(--card);border:1.5px solid var(--line);border-bottom-left-radius:4px}
 .me{align-self:flex-end;background:var(--accent);color:#fff;border-bottom-right-radius:4px}
-#choices{padding:12px 14px calc(14px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;border-top:1.5px solid var(--line);background:#fff;min-height:74px}
-.opt{background:#fff;color:var(--accent);border:2px solid var(--accent);border-radius:999px;padding:10px 18px;font-weight:600;cursor:pointer;white-space:nowrap}
-.dodge{transition:left .22s ease,top .22s ease;z-index:10}
 .b.q{font-weight:800;font-size:1.2rem;padding:14px 16px}
+#choices{padding:12px 14px calc(14px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;border-top:1.5px solid var(--line);background:var(--card);min-height:74px}
+.opt{background:var(--card);color:var(--ai);border:2px solid var(--ai);border-radius:999px;padding:10px 18px;font-weight:600;cursor:pointer;white-space:nowrap}
+.dodge{transition:left .22s ease,top .22s ease;z-index:10}
 .dots{display:inline-flex;gap:4px;padding:3px 0}
-.dots span{width:7px;height:7px;border-radius:50%;background:var(--accent);opacity:.35;animation:p 1s infinite}
+.dots span{width:7px;height:7px;border-radius:50%;background:var(--ai);opacity:.35;animation:p 1s infinite}
 .dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
 @keyframes p{50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.dots span{animation:none;opacity:.7}.dodge{transition:none}}
@@ -61,107 +69,151 @@ header{padding:12px 16px;border-bottom:1.5px solid var(--line);display:flex;gap:
 <body>
 <div id="app"></div>
 <script>
-const BOT_USERNAME="Rizz_link_bot"; // your Telegram bot's username, without the @
+const BOT="Rizz_link_bot";
 const $=s=>document.querySelector(s);
-const SWATCHES=["#e0245e","#7c3aed","#0f8f6b","#e8590c","#2563eb","#1f1f2e"];
+const SW=["#e0245e","#7c3aed","#0f8f6b","#e8590c","#2563eb","#0e7490"];
+const api=(p,o)=>fetch("/api/"+p,o);
+const post=(p,b)=>api(p,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b),keepalive:true});
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const setTheme=m=>{document.documentElement.dataset.theme=m==="light"||m==="dark"?m:""};
+const rnd=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>"abcdefghijkmnpqrstuvwxyz23456789"[b%32]).join("");
 const DEFAULT_STEPS=[
- {q:"Hi {name} 👋\nI have something important to ask you.\nPlease answer honestly.\nWill you be my girlfriend?",o:["Yes 💖"],d:true},
- {q:"Wait. Did you really just say yes? 😳\nGive me a second, I’m smiling at my phone like a fool.\nYou went for the No button {times} before that. I respect the effort.\nSo how do we start?",o:["Let’s talk first","Take me on a date"],d:false},
- {q:"Perfect 😊\nWhen are you free?",o:["Tonight","Tomorrow","This weekend"],d:false},
- {q:"It’s a plan! {sender} will message you soon.",o:[],d:false}
+ {q:"Hi {name} 👋\nI have something important to ask you.\nPlease answer honestly.\nWill you be my girlfriend?",o:["Yes 💖"],g:[],d:true},
+ {q:"Wait. Did you really just say yes? 😳\nGive me a second, I’m smiling at my phone like a fool.\nYou went for the No button {times} before that. I respect the effort.\nSo how do we start?",o:["Let’s talk first","Take me on a date"],g:[3,5],d:false},
+ {q:"Nice, I like that 😊\nWhen are you free to talk?",o:["Tonight","Tomorrow","This weekend"],g:[],d:false},
+ {q:"It’s a plan! {sender} will message you soon.",o:[],g:[],d:false},
+ {q:"Ooh, a date 😳\nWhat kind of date sounds good?",o:["Dinner","Coffee","A movie","Surprise me"],g:[],d:false},
+ {q:"And when are you free?",o:["Tonight","Tomorrow","This weekend"],g:[],d:false},
+ {q:"It’s a plan! {sender} will message you soon.",o:[],g:[],d:false}
 ];
-
-const app=$("#app");
-const m=location.pathname.match(/^\/r\/([A-Za-z0-9]{4,20})\/?$/);
-if(m){
-  app.innerHTML='<p style="padding:24px">Loading…</p>';
-  fetch("/api/get?id="+m[1]).then(r=>r.ok?r.json():Promise.reject()).then(c=>receiver(c,m[1])).catch(()=>{app.innerHTML='<div class="wrap"><h1>Link not found</h1><p class="sub">This Riz link doesn’t exist or has expired.</p></div>'});
-}else creator();
+const app=$("#app");let m;
+if(m=location.pathname.match(/^\/r\/([A-Za-z0-9]{4,20})\/?$/))loadReceiver(m[1]);
+else if(m=location.pathname.match(/^\/d\/([a-z0-9]{10,30})\/?$/))dashboard(m[1]);
+else creator();
 
 /* ---------- Sender: build a Riz link ---------- */
 function creator(){
-  let steps=JSON.parse(JSON.stringify(DEFAULT_STEPS)),color=SWATCHES[0];
+  let steps=JSON.parse(JSON.stringify(DEFAULT_STEPS)),color=SW[0],mode="auto",on=false;
+  const ct=ls.get("rizCt")||rnd(10);ls.set("rizCt",ct);
   app.innerHTML=`<div class="wrap">
   <h1>Make a Riz link</h1>
-  <p class="sub">A chat that’s very hard to say no to. Edit the questions, send the link, and get their answers on Telegram.</p>
+  <p class="sub">A chat that’s very hard to say no to. Edit the questions, send the link, and watch the answers come in.</p>
   <h2>Who’s it for?</h2>
   <label for="rn">Their name</label><input id="rn" type="text" autocomplete="off">
   <label for="sn">Your name</label><input id="sn" type="text" autocomplete="off">
-  <h2>Theme color</h2><div class="sw" id="sw"></div>
+  <h2>Look</h2>
+  <label>Color</label><div class="sw" id="sw"></div>
+  <label>Their chat theme</label><div class="seg" id="seg"></div>
   <h2>The conversation</h2>
-  <p class="hint">Each line is sent as its own chat bubble, and the last line is the question. Use {name} for their name, {sender} for yours, and {times} for how many times they tried to click No (like “3 times”). A line with {times} is skipped if they never tried. A message with no answer buttons ends the chat.</p>
+  <p class="hint">Each line is its own chat bubble, and the last line is the question. Use {name}, {sender}, and {times} (how many times they tried No; skipped if zero). To branch, add an arrow and a message number after an answer, like Dinner→6. Answers without an arrow go to the next message. A message with no answers ends the chat.</p>
   <div id="steps" style="margin-top:12px"></div>
   <button class="btn ghost small" id="add" type="button">Add a question</button>
   <h2>Get their answers on Telegram</h2>
-  <p class="hint">Open <a id="botlink" target="_blank" rel="noopener">the Riz bot</a> and press Start. Then message @userinfobot to get your numeric ID and paste it here.</p>
-  <label for="tg">Your Telegram ID</label><input id="tg" type="text" inputmode="numeric" autocomplete="off">
+  <div id="tgs"></div>
+  <details><summary class="hint">Or paste your Telegram ID instead</summary><label for="tg">Your Telegram ID</label><input id="tg" type="text" inputmode="numeric" autocomplete="off"></details>
   <p class="hint err" id="err" role="alert"></p>
   <button class="btn" id="go" type="button">Create Riz link</button>
   <div class="out" id="out" hidden>
     <strong>Your Riz link is ready</strong>
     <label for="lk">Send this to them</label><input id="lk" type="text" readonly>
-    <div class="acts"><button class="btn small" id="cp" type="button">Copy link</button><button class="btn ghost small" id="sh" type="button">Share</button><button class="btn ghost small" id="op" type="button">Preview it</button></div>
-    <p class="hint">Previewing sends your own answers to Telegram, so it’s also a good test.</p>
-  </div></div>`;
-  $("#botlink").href="https://t.me/"+BOT_USERNAME;
+    <div class="acts"><button class="btn small" id="cp" type="button">Copy link</button><button class="btn ghost small" id="sh" type="button">Share</button><a class="btn ghost small" id="op" target="_blank" rel="noopener">Preview it</a><a class="btn ghost small" id="db" target="_blank" rel="noopener">Dashboard</a></div>
+    <p class="hint">Bookmark the dashboard to see answers on a page. Previewing counts as an answer, so it also tests your setup.</p>
+  </div>
+  <div id="mine" hidden><h2>Your links</h2><div id="ml"></div></div></div>`;
   const sw=$("#sw");
-  SWATCHES.forEach(c=>{const b=document.createElement("button");b.type="button";b.style.background=c;b.setAttribute("aria-label","Theme "+c);b.setAttribute("aria-pressed",c===color);
+  SW.forEach(c=>{const b=document.createElement("button");b.type="button";b.style.background=c;b.setAttribute("aria-label","Color "+c);b.setAttribute("aria-pressed",c===color);
     b.onclick=()=>{color=c;document.documentElement.style.setProperty("--accent",c);sw.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))};sw.append(b)});
+  const seg=$("#seg");
+  [["auto","Match device"],["light","Light"],["dark","Dark"]].forEach(([v,t])=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.setAttribute("aria-pressed",v===mode);
+    b.onclick=()=>{mode=v;setTheme(v);seg.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))};seg.append(b)});
+  const parseO=v=>{const o=[],g=[];v.split(",").forEach(x=>{x=x.trim();if(!x)return;const k=x.match(/^(.*?)\s*(?:→|->)\s*(\d+)$/);o.push(k?k[1].trim():x);g.push(k?+k[2]:0)});return{o,g}};
+  const showO=s=>s.o.map((l,j)=>s.g[j]?l+"→"+s.g[j]:l).join(", ");
   function render(){
     const box=$("#steps");box.innerHTML="";
     steps.forEach((s,i)=>{
       const d=document.createElement("div");d.className="step";
       d.innerHTML=`<label>Message ${i+1}</label><textarea></textarea><label>Answer buttons, separated by commas</label><input type="text"><div class="row"><label><input type="checkbox"> Add a No button that runs away</label><button type="button" class="btn ghost small">Remove</button></div>`;
       const ta=d.querySelector("textarea"),tx=d.querySelector("input[type=text]"),cb=d.querySelector("input[type=checkbox]");
-      ta.value=s.q;tx.value=s.o.join(", ");cb.checked=s.d;
+      ta.value=s.q;tx.value=showO(s);cb.checked=s.d;
       ta.oninput=()=>s.q=ta.value;
-      tx.oninput=()=>s.o=tx.value.split(",").map(x=>x.trim()).filter(Boolean);
+      tx.oninput=()=>Object.assign(s,parseO(tx.value));
       cb.onchange=()=>s.d=cb.checked;
       d.querySelector("button").onclick=()=>{steps.splice(i,1);render()};
       box.append(d);
     });
   }
   render();
-  $("#add").onclick=()=>{const n={q:"",o:["Okay"],d:false};const l=steps[steps.length-1];(l&&!l.o.length)?steps.splice(steps.length-1,0,n):steps.push(n);render()};
+  $("#add").onclick=()=>{const n={q:"",o:["Okay"],g:[],d:false};const l=steps[steps.length-1];(l&&!l.o.length)?steps.splice(steps.length-1,0,n):steps.push(n);render()};
+  /* Connect Telegram */
+  const chk=async()=>{try{return !!(await (await api("connect?token="+ct)).json()).connected}catch(e){return false}};
+  const tgUI=()=>{$("#tgs").innerHTML=on?"<strong>✅ Telegram connected</strong>":`<a class="btn small" href="https://t.me/${BOT}?start=${ct}" target="_blank" rel="noopener">Connect Telegram</a><p class="hint">Tap it, press Start in Telegram, then come back. This page updates by itself.</p>`};
+  tgUI();
+  chk().then(v=>{on=v;tgUI();if(on)return;let n=0;const iv=setInterval(async()=>{if(++n>120)return clearInterval(iv);if(await chk()){on=true;tgUI();clearInterval(iv)}},2500)});
+  /* My links */
+  function mine(){
+    const a=JSON.parse(ls.get("riz")||"[]");$("#mine").hidden=!a.length;const box=$("#ml");box.innerHTML="";
+    a.forEach(x=>{const d=document.createElement("div");d.className="ev";const s=document.createElement("strong");s.textContent="For "+x.n;const l=document.createElement("a");l.href="/d/"+x.k;l.textContent="Open dashboard";l.style.marginLeft="12px";d.append(s,l);box.append(d)});
+  }
+  mine();
   $("#go").onclick=async()=>{
     const n=$("#rn").value.trim(),f=$("#sn").value.trim(),t=$("#tg").value.trim(),err=$("#err");
     if(!n)return err.textContent="Add their name.";
     if(!f)return err.textContent="Add your name.";
-    if(!/^\d{5,15}$/.test(t))return err.textContent="Enter your numeric Telegram ID.";
-    const s=steps.filter(x=>x.q.trim()).map(x=>({q:x.q.trim(),o:(x.d&&!x.o.length)?["Yes 💖"]:x.o,d:x.d}));
-    if(!s.length)return err.textContent="Add at least one message.";
+    if(!on&&!/^\d{5,15}$/.test(t))return err.textContent="Connect Telegram first, or paste your Telegram ID.";
+    if(steps.some(x=>!x.q.trim()))return err.textContent="Fill in every message, or remove the empty one.";
     err.textContent="";
+    const s=steps.map(x=>{const o=(x.d&&!x.o.length)?["Yes 💖"]:x.o;return{q:x.q.trim(),o,g:x.g.slice(0,o.length),d:x.d}});
     const go=$("#go");go.disabled=true;go.textContent="Creating…";
-    let link;
-    try{
-      const r=await fetch("/api/create",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({n,f,t,c:color,s})});
-      const j=await r.json();if(!r.ok||!j.id)throw 0;
-      link=location.origin+"/r/"+j.id;
-    }catch(e){err.textContent="Couldn’t create the link. Try again.";return}
+    let j;
+    try{const r=await post("create",{n,f,c:color,m:mode,s,ct:on?ct:undefined,t:on?undefined:t});j=await r.json();if(!r.ok||!j.id)throw 0}
+    catch(e){err.textContent="Couldn’t create the link. Try again.";return}
     finally{go.disabled=false;go.textContent="Create Riz link"}
+    const link=location.origin+"/r/"+j.id;
+    const a=JSON.parse(ls.get("riz")||"[]");a.unshift({n,id:j.id,k:j.key});ls.set("riz",JSON.stringify(a.slice(0,20)));mine();
     $("#lk").value=link;$("#out").hidden=false;
     $("#cp").onclick=async()=>{try{await navigator.clipboard.writeText(link)}catch(e){$("#lk").select();document.execCommand("copy")}$("#cp").textContent="Copied"};
     $("#sh").hidden=!navigator.share;$("#sh").onclick=()=>navigator.share({title:"For you",url:link}).catch(()=>{});
-    $("#op").onclick=()=>window.open(link,"_blank");
+    $("#op").href=link;$("#db").href="/d/"+j.key;
     $("#out").scrollIntoView({behavior:"smooth"});
   };
 }
 
+/* ---------- Sender: dashboard ---------- */
+function dashboard(key){
+  app.innerHTML=`<div class="wrap"><h1 id="dt">Dashboard</h1><p class="sub" id="ds">Loading…</p><p class="hint" id="dk"></p><h2>Answers</h2><div id="dl"></div></div>`;
+  function draw(d){
+    const ev=d.events,tries=Math.max(0,...ev.map(e=>e.n||0)),done=ev.some(e=>e.kind==="done");
+    $("#dt").textContent=d.n+"’s Riz link";
+    $("#ds").textContent=(done?"✅ Finished":ev.length?"👀 Opened, still answering":"Not opened yet")+(tries?` · tried No ${tries} time${tries===1?"":"s"} 😂`:"");
+    const lk=location.origin+"/r/"+d.id;$("#dk").innerHTML="";const a=document.createElement("a");a.href=lk;a.textContent=lk;$("#dk").append("Their link: ",a);
+    const box=$("#dl");box.innerHTML="";
+    ev.filter(e=>e.kind==="answer").forEach(e=>{const x=document.createElement("div");x.className="ev";const q=document.createElement("div");q.style.opacity=.7;q.textContent=e.q;const s=document.createElement("strong");s.textContent="→ "+e.a;const t=document.createElement("small");t.textContent=new Date(e.at).toLocaleString();x.append(q,s,document.createElement("br"),t);box.append(x)});
+    if(!box.children.length)box.textContent="No answers yet. This page updates by itself.";
+  }
+  async function load(){try{const r=await api("dash?key="+key);if(!r.ok)throw 0;draw(await r.json())}catch(e){$("#dt").textContent="Dashboard not found";$("#ds").textContent="Check the link you saved."}}
+  load();setInterval(load,8000);
+}
+
 /* ---------- Receiver: the chat ---------- */
+async function loadReceiver(id){
+  app.innerHTML='<p style="padding:24px">Loading…</p>';
+  try{const r=await api("get?id="+id);if(!r.ok)throw 0;receiver(await r.json(),id)}
+  catch(e){app.innerHTML='<div class="wrap"><h1>Link not found</h1><p class="sub">This Riz link doesn’t exist or has expired.</p></div>'}
+}
 function receiver(cfg,id){
+  setTheme(cfg.m);
   document.documentElement.style.setProperty("--accent",cfg.c);
   document.title="A message from "+cfg.f;
   app.className="chatpage";
   app.innerHTML=`<header><div class="av"></div><strong id="hn"></strong></header><div id="chat" aria-live="polite"></div><div id="choices"></div>`;
   $(".av").textContent=[...cfg.f][0].toUpperCase();$("#hn").textContent=cfg.f;
+  let tries=0;
   const fill=t=>t.replaceAll("{name}",cfg.n).replaceAll("{sender}",cfg.f).replaceAll("{times}",tries===1?"1 time":tries+" times").replaceAll("{tries}",tries);
   const lines=st=>st.q.split("\n").map(x=>x.trim()).filter(x=>x&&(tries>0||!/\{(times|tries)\}/.test(x))).map(fill);
   const chat=$("#chat"),ch=$("#choices"),sleep=ms=>new Promise(r=>setTimeout(r,ms));
   const bubble=(t,cls)=>{const b=document.createElement("div");b.className="b "+cls;b.textContent=t;chat.append(b);chat.scrollTop=chat.scrollHeight;return b};
   async function say(t,cls,k){const b=bubble("","them"+(cls?" "+cls:""));b.innerHTML='<span class="dots"><span></span><span></span><span></span></span>';await sleep((k?450:700)+Math.min(t.length*12,800));b.textContent=t;chat.scrollTop=chat.scrollHeight}
-  const note=text=>{try{fetch("/api/notify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id,text}),keepalive:true}).catch(()=>{})}catch(e){}};
-
-    let tries=0;
+  const note=(type,q,a,d)=>{try{post("notify",{id,type,q,a,d:!!d,n:tries}).catch(()=>{})}catch(e){}};
   function dodge(box,yes,signal){
     const b=document.createElement("button");b.className="opt dodge";b.textContent="No";box.append(b);
     let moved=false;
@@ -185,21 +237,22 @@ function receiver(cfg,id){
   }
   function choose(st){return new Promise(res=>{
     ch.innerHTML="";const ac=new AbortController(),yes=[];
-    st.o.forEach(o=>{const b=document.createElement("button");b.className="opt";b.textContent=o;b.onclick=()=>{ac.abort();ch.innerHTML="";res(o)};ch.append(b);yes.push(b)});
+    st.o.forEach((o,j)=>{const b=document.createElement("button");b.className="opt";b.textContent=o;b.onclick=()=>{ac.abort();ch.innerHTML="";res([o,j])};ch.append(b);yes.push(b)});
     if(st.d)dodge(ch,yes,ac.signal);
   })}
-
   (async()=>{
-    note(`👀 ${cfg.n} opened your Riz link.`);
-    for(const st of cfg.s){
-      const L=lines(st);
+    note("open");
+    let i=0,hops=0;
+    while(cfg.s[i]&&hops++<60){
+      const st=cfg.s[i],L=lines(st);
       for(let k=0;k<L.length;k++)await say(L[k],k===L.length-1&&st.o.length?"q":"",k);
       if(!st.o.length)break;
-      const a=await choose(st);bubble(a,"me");
-      note(`💬 ${cfg.n} answered:\n${L[L.length-1]}\n→ ${a}`+(st.d?`\n😂 ${tries} No attempt${tries===1?"":"s"} before this`:""));
+      const [a,j]=await choose(st);bubble(a,"me");
+      note("answer",L[L.length-1],a,st.d);
+      i=(st.g&&st.g[j])?st.g[j]-1:i+1;
       await sleep(400);
     }
-    note(`✅ ${cfg.n} finished your Riz link.`+(tries?`\n😂 They tried to click No ${tries} time${tries>1?"s":""}.`:""));
+    note("done");
   })();
 }
 </script>

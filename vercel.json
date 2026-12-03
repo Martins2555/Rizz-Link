@@ -1,1 +1,1 @@
-{"rewrites":[{"source":"/r/:id","destination":"/index.html"}]}
+{"rewrites":[{"source":"/r/:id","destination":"/index.html"},{"source":"/d/:key","destination":"/index.html"}]}
